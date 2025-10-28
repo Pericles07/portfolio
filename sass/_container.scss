@@ -1,0 +1,30 @@
+@use '_variables' as v;
+@use 'mixins' as *;
+
+ .container{
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1400px;
+  box-sizing: border-box;
+
+  .contact{
+            color: v.$white;
+            position: relative;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin: 15px 0;
+            &::after{
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: -60%;
+                width: 100%;
+                border-bottom: 2px solid v.$green;
+              }
+           &:hover{
+            color: v.$green;
+          }
+        }
+        
+}

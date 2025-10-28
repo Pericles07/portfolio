@@ -1,0 +1,158 @@
+@use '_variables' as v;
+@use 'mixins' as *;
+ 
+.main-content{
+    padding: 16px;
+    background-image: url("/img/oval-right.svg"),;
+    background-repeat: no-repeat;
+    background-position-x: 180px;
+    background-position-y: 550px;
+    @include breakpoint(tablet){
+        padding: 30px;
+        background-position-x: 570px;
+        background-position-y: 370px;
+    }
+    @include breakpoint(tablethorizontal){
+        background-position-x: 830px;
+    }
+    @include breakpoint(desktop){
+    padding: 30px 120px;
+    background-position-x: 1100px;
+    background-position-y: 300px;
+    }   
+    
+    .experience{
+        text-align: center;
+        margin-bottom: 50px;
+        @include breakpoint(tablet){
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    text-align: start;
+                    margin-bottom: 0;
+                }
+         @include breakpoint(desktop){
+            grid-template-columns: 1fr 1fr 1fr;
+            }       
+
+        &-content{
+            margin: 30px 0;
+            @include breakpoint(desktop){
+            margin: 60px 0;
+            }  
+
+        }
+
+        &-title{
+            font-size: 32px;
+            color: v.$white;
+            @include breakpoint(tablet){
+                    font-size: 48px;
+                }
+        }
+        &-description{
+            color:v.$grey;
+            @include breakpoint(tablet){
+                    font-size: 18px;
+                }
+        }
+    }
+
+    .line{
+        @include breakpoint(tablet){
+            opacity: 0;
+        }
+    }
+        
+    .project{
+        margin: 70px 0;
+
+        &-title{
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+
+            .title{
+                color:v.$white;
+                font-size: 40px;
+                @include breakpoint(tablet){
+                    font-size: 72px;
+                }
+            }
+            .contact{
+                @include breakpoint(tablet){
+                    margin: 35px 0;
+                }
+            }
+        }
+
+        &-hero{
+            @include breakpoint(tablet){
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                }
+
+            .hero-content{
+                @include breakpoint(desktop){
+                    position: relative;
+                &:hover img{
+                    opacity: 0.3;
+                }
+                &:hover .button{
+                    display: flex;
+                    flex-direction: column;
+                }
+                    
+                }
+                
+         
+            }
+            
+            .img{
+                margin-bottom: 20px;
+                img{
+                    width: 340px;
+                    @include breakpoint(tablet){
+                    margin-right: 30px;
+                    }
+                    @include breakpoint(tablethorizontal){
+                    width: 465px;
+                    }
+                    @include breakpoint(desktop){
+                    width: 500px;
+                    }
+               }
+            }
+
+            .title{
+                color: v.$white;
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            .description{
+                display: flex;
+                color: v.$grey;
+                font-size: 18px;
+                font-weight: 500;
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+
+            .button{
+                display: flex;
+                gap: 30px;
+                margin-bottom: 40px;
+                @include breakpoint(desktop){
+                    display: none;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%,-90%);
+                }
+            }
+                
+        }
+    }
+}
+
+

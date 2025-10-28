@@ -1,0 +1,172 @@
+@use '_variables' as v;
+@use 'mixins' as *;
+
+
+.footer-content{
+    background-color: v.$black-light;
+    padding: 30px 16px;
+    background-image: url("/img/img-oval.svg"),;
+    background-repeat: no-repeat;
+    background-position-x: -250px;
+    background-position-y: 410px;
+    @include breakpoint(tablet){
+        padding: 30px;
+        padding-bottom: 0;
+        background-position-y: 530px;
+        }
+    @include breakpoint(desktop){
+        padding: 30px 120px;
+        background-position-x: -160px;
+        background-position-y: 280px;
+        }    
+    
+    .footer-contact{
+        @include breakpoint(desktop){
+            display: flex;
+            justify-content: space-between;
+        } 
+    }
+    .footer-description{
+        text-align: center;
+        margin-bottom: 30px;
+        @include breakpoint(tablet){
+            max-width: 450px;
+            justify-self: center;
+            }
+          @include breakpoint(desktop){
+            text-align: start;
+            }  
+        .title{
+            color: v.$white;
+            margin-bottom: 20px;
+            font-size: 40px;
+            @include breakpoint(tablet){
+                font-size: 72px;
+                }
+            
+        }
+        .description{
+            color: v.$grey;
+            line-height: 25px;
+            @include breakpoint(tablet){
+                font-size: 18px;
+                }
+        }
+    }
+
+    .footer-formulary{
+        margin-bottom: 30px;
+        @include breakpoint(tablet){
+        width: 450px;
+        justify-self: center;
+        margin-bottom: 15px;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            padding-left: 16px;
+
+            input{
+                background: none;
+                border: none;
+                color: v.$white;
+                border-bottom: 1px solid v.$grey;
+                padding: 20px;
+                margin-bottom: 10px;
+                &:valid {
+                 border-bottom: 1px solid v.$green;
+                }
+                &:invalid:not(:placeholder-shown) {
+                border-bottom: 1px solid rgba(255, 111, 91, 1);
+                }
+            }
+            
+           .input-email {
+                position: relative;
+                input{
+                    width: 90%;
+                }
+                .invalid {
+                  opacity: 0;
+                  text-align: right;
+                  position: absolute;
+                  font-size: 14px;
+                  right: 5px;
+                  bottom: -8px;
+                  color: rgba(255, 111, 91, 1);
+                &::before {
+                  content: "";
+                  position: absolute;
+                  display: inline-block;
+                  width: 20px;
+                  height: 20px;
+                  top: -30px;
+                  right: 0px;
+                  vertical-align: middle;
+                  background-image: url("../img/warning.svg"); /* ruta a tu SVG */
+                  background-size: contain;
+                }
+                }
+            }
+            input:invalid:not(:placeholder-shown) + .invalid {
+            opacity: 1; // aquí lo mostramos cuando input:invalid
+            }
+           
+            #message{
+                    padding-bottom: 100px;
+                }
+            
+            .contact{
+                align-self: end;
+                margin-bottom: 100px;
+                background: none;
+                border: none;
+                font-size: 16px;
+                padding-top: 15px;
+            }   
+        }
+        
+    }
+    .line-2{
+        margin-bottom: 30px;
+    }
+
+    .nav{
+        @include breakpoint(tablet){
+            display: flex;
+            justify-content: space-between;
+            }
+        &-logo{
+            color: v.$white;
+            text-align: center;
+            margin-bottom: 15px;
+            @include breakpoint(tablet){
+            font-size: 32px;
+            }
+        }
+        &-icons{
+            display: flex;
+            justify-content: center;
+            ul{
+                display: flex;
+                list-style: none;
+                gap: 25px;
+                padding: 8px;
+                margin-bottom: 30px;
+                
+                a{
+                    img{
+                        width: 20px;
+                          @include breakpoint(tablet){
+                            width: 24px;
+                        }
+                    &:hover{
+                        filter: invert(35%) sepia(50%) saturate(489%) hue-rotate(113deg)
+                        brightness(100%) contrast(100%);
+                    }   
+                    }
+                }
+            }
+        }
+    }
+}    

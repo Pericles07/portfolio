@@ -1,0 +1,17 @@
+@use '_variables' as v;
+@use 'mixins' as *;
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: "Space Grotesk", sans-serif;
+    background-color: v.$black;
+    ::placeholder{
+    font-weight: bold;
+  } 
+}
+
+
+   
